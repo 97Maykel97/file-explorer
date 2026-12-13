@@ -1,0 +1,20 @@
+export default function Breadcrumbs({ selected, onNavigate }) {
+  const segments = selected.path.split('/')
+
+  return (
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      {segments.map((segment, index) => {
+        const path = segments.slice(0, index + 1).join('/')
+
+        return (
+          <span className="breadcrumb-part" key={path}>
+            {index > 0 && <span className="breadcrumb-separator">/</span>}
+            <button type="button" onClick={() => onNavigate(path)}>
+              {segment}
+            </button>
+          </span>
+        )
+      })}
+    </nav>
+  )
+}

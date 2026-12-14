@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import Breadcrumbs from './Breadcrumbs'
-import FileContent from './FileContent'
-import FileTree from './FileTree'
+import Breadcrumbs from '../Breadcrumbs/Breadcrumbs'
+import FileContent from '../FileContent/FileContent'
+import FileTree from '../FileTree/FileTree'
+import styles from './FileExplorer.module.scss'
 
 function findNodeByPath(root, path) {
   const segments = path.split('/').slice(1)
@@ -43,51 +44,53 @@ export default function FileExplorer({ structure }) {
     })
   }
 
-  function selectItem(item) {
+  function selectAndExpand(item) {
     setSelected(item)
-  }
 
-  function expandFolder(path) {
-    setExpandedPaths((currentPaths) => new Set([...currentPaths, path]))
+    // Expand every parent so the selected item is visible in the tree.
+    const segments = item.path.split('/')
+    const folderCount = item.node.type === 'folder' ? segments.length : segments.length - 1
+
+    setExpandedPaths((currentPaths) => {
+      const nextPaths = new Set(currentPaths)
+
+      for (let index = 0; index < folderCount; index++) {
+        nextPaths.add(segments.slice(0, index + 1).join('/'))
+      }
+
+      return nextPaths
+    })
   }
 
   function navigateTo(path) {
     const item = findNodeByPath(root, path)
 
     if (item) {
-      selectItem(item)
-
-      if (item.node.type === 'folder') {
-        expandFolder(path)
-      }
+      selectAndExpand(item)
     }
   }
 
   function selectChild(name, node) {
     const item = { name, node, path: `${selected.path}/${name}` }
-    selectItem(item)
-
-    if (node.type === 'folder') {
-      expandFolder(item.path)
-    }
+    selectAndExpand(item)
   }
 
   return (
-    <main className="explorer-shell">
-      <aside className="sidebar">
-        <div className="sidebar-title">EXPLORER</div>
+    <main className={styles.explorer}>
+      <aside className={styles.sidebar}>
+        <div className={styles.sidebarTitle}>EXPLORER</div>
         <FileTree
           name="root"
           node={root}
           path="root"
           expandedPaths={expandedPaths}
           selectedPath={selected.path}
-          onSelect={selectItem}
+          onSelect={setSelected}
           onToggle={toggleFolder}
         />
       </aside>
 
-      <div className="workspace">
+      <div className={styles.workspace}>
         <Breadcrumbs selected={selected} onNavigate={navigateTo} />
         <FileContent selected={selected} onSelectChild={selectChild} />
       </div>

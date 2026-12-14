@@ -1,5 +1,6 @@
-import NodeIcon from './NodeIcon'
-import chevronIcon from '../assets/icons/chevron-right.svg'
+import NodeIcon from '../NodeIcon/NodeIcon'
+import chevronIcon from '../../assets/icons/chevron-right.svg'
+import styles from './TreeNode.module.scss'
 
 /**
  * Renders one node and recursively renders children of an open folder.
@@ -32,30 +33,30 @@ export default function TreeNode({
   }
 
   return (
-    <li className="tree-node">
+    <li>
       <button
         type="button"
-        className={`tree-row ${isSelected ? 'tree-row--selected' : ''}`}
+        className={`${styles.row} ${isSelected ? styles.selected : ''}`}
         style={{ '--depth': depth }}
         onClick={handleClick}
         aria-expanded={isFolder ? isOpen : undefined}
       >
         {isFolder ? (
           <img
-            className={`chevron ${isOpen ? 'chevron--open' : ''}`}
+            className={`${styles.chevron} ${isOpen ? styles.open : ''}`}
             src={chevronIcon}
             alt=""
           />
         ) : (
-          <span className="tree-spacer" />
+          <span className={styles.spacer} />
         )}
 
         <NodeIcon type={node.type} open={isOpen} />
-        <span className="tree-name">{name}</span>
+        <span className={styles.name}>{name}</span>
       </button>
 
       {isFolder && isOpen && (
-        <ul className="tree-children">
+        <ul className={styles.children}>
           {Object.entries(node.children ?? {}).map(([childName, childNode]) => (
             <TreeNode
               key={`${path}/${childName}`}

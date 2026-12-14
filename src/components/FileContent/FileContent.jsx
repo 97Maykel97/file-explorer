@@ -1,4 +1,5 @@
-import NodeIcon from './NodeIcon'
+import NodeIcon from '../NodeIcon/NodeIcon'
+import styles from './FileContent.module.scss'
 
 export default function FileContent({ selected, onSelectChild }) {
   const isFolder = selected.node.type === 'folder'
@@ -6,8 +7,8 @@ export default function FileContent({ selected, onSelectChild }) {
 
   if (!isFolder) {
     return (
-      <section className="file-content file-preview" aria-live="polite">
-        <NodeIcon type="file" />
+      <section className={`${styles.content} ${styles.preview}`} aria-live="polite">
+        <NodeIcon type="file" large />
         <h1>{selected.name}</h1>
         <p>File selected</p>
       </section>
@@ -15,9 +16,9 @@ export default function FileContent({ selected, onSelectChild }) {
   }
 
   return (
-    <section className="file-content" aria-live="polite">
-      <header className="content-header">
-        <NodeIcon type="folder" open />
+    <section className={styles.content} aria-live="polite">
+      <header className={styles.header}>
+        <NodeIcon type="folder" open large />
         <div>
           <h1>{selected.name}</h1>
           <p>
@@ -27,8 +28,8 @@ export default function FileContent({ selected, onSelectChild }) {
       </header>
 
       {entries.length > 0 ? (
-        <div className="content-table" role="list">
-          <div className="content-row content-row--head" role="presentation">
+        <div className={styles.table} role="list">
+          <div className={`${styles.row} ${styles.heading}`} role="presentation">
             <span>Name</span>
             <span>Type</span>
           </div>
@@ -37,13 +38,13 @@ export default function FileContent({ selected, onSelectChild }) {
             const isChildFolder = node.type === 'folder'
             return (
               <button
-                className="content-row"
+                className={styles.row}
                 type="button"
                 key={name}
                 onClick={() => onSelectChild(name, node)}
                 role="listitem"
               >
-                <span className="content-name">
+                <span className={styles.name}>
                   <NodeIcon type={node.type} />
                   {name}
                 </span>
@@ -53,7 +54,7 @@ export default function FileContent({ selected, onSelectChild }) {
           })}
         </div>
       ) : (
-        <p className="empty-state">This folder is empty.</p>
+        <p className={styles.empty}>This folder is empty.</p>
       )}
     </section>
   )

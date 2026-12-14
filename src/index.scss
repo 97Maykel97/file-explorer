@@ -1,0 +1,30 @@
+:root {
+  --background: #1e1e1e;
+  --sidebar-background: #181818;
+  --border: #353535;
+  --text: #cccccc;
+  --muted-text: #858585;
+  --selected: #0e639c;
+  --hover: #2a2d2e;
+
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}

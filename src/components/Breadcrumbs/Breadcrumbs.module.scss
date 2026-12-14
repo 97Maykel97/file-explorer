@@ -1,0 +1,44 @@
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 30px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.part {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.breadcrumbs button {
+  padding: 0;
+  color: #aaaaaa;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.breadcrumbs button:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.part:last-child button {
+  color: white;
+  font-weight: bold;
+}
+
+.separator {
+  color: var(--muted-text);
+}
+
+@media (max-width: 700px) {
+  .breadcrumbs {
+    min-height: 48px;
+    padding: 0 18px;
+  }
+}

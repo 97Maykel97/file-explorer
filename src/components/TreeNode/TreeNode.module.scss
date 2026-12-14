@@ -1,0 +1,53 @@
+.children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 12px 5px calc(12px + var(--depth) * 20px);
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-left: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.selected, .selected:hover {
+  color: white;
+  background: var(--selected);
+  border-left-color: #3794ff;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron, .spacer {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 18px;
+}
+
+.chevron {
+  height: 14px;
+  transition: transform 0.15s;
+}
+
+.open {
+  transform: rotate(90deg);
+}
